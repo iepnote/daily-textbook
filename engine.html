@@ -1,4 +1,4 @@
-<!-- VERSION v13 — 매일국어 읽기 엔진 · 두루책방 2단계 엔진(subway_31) 사본 + 주입 패치 · 지문 내용은 parent.__KDATA(교과서 내용 없음) · 자동 생성(매일국어/work/build_engine.py) -->
+<!-- VERSION v14 — 매일국어 읽기 엔진 · 두루책방 2단계 엔진(subway_31) 사본 + 주입 패치 · 지문 내용은 parent.__KDATA(교과서 내용 없음) · 자동 생성(매일국어/work/build_engine.py) -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -1276,7 +1276,7 @@ function readScaffold(){
   const q=p.questions[qIdx];
   const imgKey=(q&&q.img)?q.img:null;
   // 장소 사진은 갤러리에서 쓰는 이미지(GIMG)와 동일하게 사용
-  const heroSrc = imgKey ? ((typeof GIMG!=='undefined'&&GIMG[imgKey])?GIMG[imgKey]:PIC[imgKey]) : (HERO_IMG[p.name]||null);
+  const heroSrc = imgKey ? ((typeof GIMG!=='undefined'&&GIMG[imgKey])?GIMG[imgKey]:PIC[imgKey]) : ((q&&q.qart&&__K.images[q.qart])||HERO_IMG[p.name]||null);   /*kqart: 문항 그림(모두 읽기 — 근거 장면) → 없으면 덩어리 그림*/
   const tallCls = imgKey ? ' hero-img--tall' : '';   // 장소 사진: 4:3 가로 크롭(세로 줄임)·15% 확대
   const bigCls = (q&&q.imgBig) ? ' hero-img--big' : '';
   let heroPic;
