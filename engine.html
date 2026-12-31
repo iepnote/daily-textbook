@@ -1,4 +1,4 @@
-<!-- VERSION v28 — 매일국어 읽기 엔진 · 두루책방 2단계 엔진(subway_31) 사본 + 주입 패치 · 지문 내용은 parent.__KDATA(교과서 내용 없음) · 자동 생성(매일국어/work/build_engine.py) -->
+<!-- VERSION v29 — 매일국어 읽기 엔진 · 두루책방 2단계 엔진(subway_31) 사본 + 주입 패치 · 지문 내용은 parent.__KDATA(교과서 내용 없음) · 자동 생성(매일국어/work/build_engine.py) -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -3660,7 +3660,7 @@ function revSetMode(m){ _revMode=m;
   revClearFb(); revRenderMode();
 }
 function revClearFb(){ kAutoOff(); var f=document.getElementById('revFb'); if(f){ f.textContent=''; f.className='rev-fb'; } }
-function revFb(ok){ kAutoOff(); if(ok&&_revIdx<_revWords.length-1) kAuto(revNextWord); var f=document.getElementById('revFb'); if(!f)return; if(ok){ f.textContent='🎉 잘했어요!'; f.className='rev-fb ok'; speak('참 잘했어요!'); } else { f.textContent='다시 해 볼까요?'; f.className='rev-fb no'; speak('다시 해 볼까요?'); } }
+function revFb(ok,ch){ kAutoOff(); if(ok&&_revIdx<_revWords.length-1) kAuto(revNextWord); var f=document.getElementById('revFb'); if(!f)return; if(ok){ f.textContent='🎉 잘했어요!'; f.className='rev-fb ok'; speakSeq([ch,_revWords[_revIdx].w,_revIdx>=_revWords.length-1?'참 잘했어요!':'']); /*krevsay*/ } else { f.textContent='다시 해 볼까요?'; f.className='rev-fb no'; speak('다시 해 볼까요?'); } }
 function revRenderMode(){ kAutoOff();
   var body=document.getElementById('revBody'); if(!body)return;
   var word=_revWords[_revIdx].w;
@@ -3710,7 +3710,7 @@ function revClearSlot(i){
   _revSlots[i]=null; var sl=document.getElementById('revSlot'+i); if(sl){ sl.textContent=''; sl.classList.add('empty'); }
   revClearFb();
 }
-function revCheckSelect(){ var made=_revSlots.map(function(c){ return c?c.ch:''; }).join(''); revFb(made===_revWords[_revIdx].w); }
+function revCheckSelect(ch){ var made=_revSlots.map(function(c){ return c?c.ch:''; }).join(''); revFb(made===_revWords[_revIdx].w,ch); }
 function revCheckType(){ var i=document.getElementById('revIn'); revFb(i && i.value.replace(/\s+/g,'')===_revWords[_revIdx].w); }
 /* 따라쓰기 캔버스 */
 var _revDrawing=false;
@@ -3772,9 +3772,10 @@ function revPlace(ti,ch){
   }
   _revSlots[slot]={ch:ch,ti:ti}; t.classList.add('used');
   var sl=document.getElementById('revSlot'+slot); if(sl){ sl.textContent=ch; sl.classList.remove('empty'); }
-  speak(ch); revClearFb();
-  if(_revSlots.every(function(c){ return c; })){ revCheckSelect(); }
-  else if(_revLevel>3){ _revReshuffle(); }   /* 정답 하나마다 오답 재생성+위치 섞기 */
+  revClearFb();
+  if(_revSlots.every(function(c){ return c; })){ revCheckSelect(ch); return; }
+  speak(ch);
+  if(_revLevel>3){ _revReshuffle(); }   /* 정답 하나마다 오답 재생성+위치 섞기 */
 }
 function revClearSlot(i){
   if(_revLevel>3){
